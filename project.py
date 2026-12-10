@@ -31,12 +31,17 @@ def main():
 
 
 def add_reminder(reminders, name, time_str):
+    """Validate and add a reminder to the list."""
+    name = name.strip()
+    time_str = time_str.strip()
+
     if not name:
         return "Error: Medicine name cannot be empty!"
 
-    # التحقق من صحة تنسيق الوقت HH:MM
     try:
-        datetime.strptime(time_str, "%H:%M")
+        parsed_time = datetime.strptime(time_str, "%H:%M")
+        if parsed_time.strftime("%H:%M") != time_str:
+            raise ValueError
     except ValueError:
         return "Error: Invalid time format! Please use HH:MM (e.g., 14:30)."
 
