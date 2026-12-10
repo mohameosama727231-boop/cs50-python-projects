@@ -1,21 +1,98 @@
 # Medicine Reminder System
 
-### Video Demo: https://streamable.com/ic2kz2
+## Overview
 
-### Description:
-This is my CS50P final project, a simple and highly efficient Medicine Reminder System written in Python. The main objective of this application is to help users manage and remember their daily medication schedules, ensuring they never miss a dose. It is designed to run directly in a command-line interface (CLI) which makes it lightweight, fast, and incredibly easy to use for individuals of all ages.
+A Python command-line application originally developed
+as my CS50P final project.
 
-With this program, users can seamlessly input the names of their medications along with the specific times they need to take them, formatted in a standard 24-hour cycle. The system maintains a clean and organized digital list of all registered prescriptions, displaying them clearly whenever requested.
+The application demonstrates practical Python programming,
+input validation, time comparison, data management,
+and automated software testing.
 
-Furthermore, the application features an automatic tracking mechanism that compares the computer's actual current system time with the registered times in the database. When a match is found or if a dose is overdue, it immediately alerts the user with a notification. This prevents any forgetfulness and assists in managing complex health schedules.
+## Video Demo
 
-#### Main Features:
-1. **Add Medicine Reminders**: Users can type in the exact name of their medication and set a precise hour and minute for their daily alarm.
-2. **View All Reminders**: Formats and prints a beautiful, structured table of all active medication names and their scheduled times.
-3. **Check Due Medicines**: Continuously checks and compares the actual time to determine if any medicine needs to be taken right now.
+https://streamable.com/ic2kz2
 
-#### Project Structure:
-- `project.py`: This is the heart of the application containing the primary execution loop and all core functionalities.
-- `test_project.py`: Contains comprehensive unit tests written using the pytest library to thoroughly test each custom function.
-- `requirements.txt`: Lists any external packages required to successfully run this python application.
-- `README.md`: Explains the layout, detailed specifications, and installation steps of the project.
+## Features
+
+- Add reminders using the 24-hour HH:MM format.
+- Validate reminder names and scheduled times.
+- Display all active reminders.
+- Manually check reminders matching the current system time.
+- Handle invalid user inputs.
+- Support multiple reminders scheduled at the same time.
+
+## Technologies
+
+- Python
+- datetime
+- pytest
+- GitHub Actions
+
+## Getting Started
+
+Requires Python 3.11 or newer (recommended).
+
+Run the application:
+
+```bash
+python project.py
+```
+
+## Automated Testing
+
+Install the development dependencies:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+The test suite covers:
+
+- Reminder creation
+- Empty name validation
+- Invalid time formats
+- Boundary time values
+- Reminder display
+- Multiple simultaneous reminders
+- Command-line workflow
+
+GitHub Actions runs the automated tests on
+Python 3.11 and Python 3.12.
+
+## Project Structure
+
+| File | Description |
+| --- | --- |
+| project.py | Main application |
+| test_project.py | Automated tests |
+| requirements.txt | Application dependencies |
+| requirements-dev.txt | Testing dependencies |
+| .github/workflows/tests.yml | Continuous integration |
+| README.md | Project documentation |
+
+## Limitations
+
+This is an educational programming project.
+
+Reminders are stored in memory and are lost when
+the application closes.
+
+The program does not provide background notifications,
+persistent storage, or overdue reminder detection.
+
+It should not be relied upon for real medication management.
+
+## Development History
+
+Originally developed as a CS50P final project.
+
+Subsequent improvements to input validation, testing,
+documentation, and continuous integration were made
+with AI assistance.
